@@ -1,11 +1,23 @@
-import { createRoot } from "react-dom/client";
-import { ensureComposerMount } from "@/shared/gemini/mount";
-import { App } from "@/app/App";
-import { mountComposerApp } from "@/app/main";
+import { ensureComposerMount } from "@/shared/gemini/mount"
+import { App } from "@/app/App"
+import { mountComposerApp } from "@/app/main"
+import { observeGeminiComposer } from "@/shared/gemini/observer"
 
-const mount = ensureComposerMount();
+console.log("Retrofit content script loaded");
 
-if (mount) {
-    mountComposerApp(mount);
-    createRoot(mount).render(<App />);
+function ensureToolbarMounted() {
+    console.log("ensureToolbarMounted called")
+    const mount = ensureComposerMount()
+    console.log("mount: ", mount)
+
+    if (!mount) return
+
+    mountComposerApp(mount)
 }
+
+ensureToolbarMounted()
+
+observeGeminiComposer(() => {
+    console.log("Observer fired");
+    ensureToolbarMounted()
+})
