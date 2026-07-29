@@ -1,16 +1,89 @@
-.retrofit-composer-action {
-    background-color: blue;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: none;
-    border-radius: 999px;
-    padding: 8px 24px;
-    font-size: 16px;
-    font-weight: 50;
-    cursor: pointer;
+/* Enables smooth CSS rotation of the gradient angle */
+@property --gradient-angle {
+    syntax: "<angle>";
+    initial-value: 135deg;
+    inherits: false;
 }
 
+.retrofit-composer-action {
+    /* Animated gradient angle (rotates on hover) */
+    --gradient-angle: 135deg;
+
+    /* Border gradient colors — default state */
+    --gradient-stops: #4285f4 0%, #9b51e0 50%, #e52592 100%;
+
+    /* Solid fill behind the gradient border — light theme values by default */
+    --surface: #ffffff;
+    --surface-hover: #ffffff;
+    --surface-active: #e5e5e5;
+    --text: #121212;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 16px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    box-shadow: var(
+        --md-sys-elevation-1,
+        0px 1px 3px 0px rgba(0, 0, 0, 0.1),
+        0px 1px 2px -1px rgba(0, 0, 0, 0.06)
+    );
+
+    /* Base Typography */
+    font-size: 13.5px;
+    font-weight: var(--retrofit-font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+
+    color: var(--text);
+
+    /* Two-layer background: solid fill (padding-box) + gradient border (border-box) */
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(var(--gradient-angle), var(--gradient-stops)) border-box;
+
+    transition: --gradient-angle 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.1s ease;
+}
+
+/* For Dark Theme — only overrides the fill/text variables, gradient logic stays shared above */
+body.dark-theme .retrofit-composer-action,
+body[theme="dark"] .retrofit-composer-action {
+    --surface: #1e1e1e;
+    --surface-hover: #1e1e1e;
+    --surface-active: #050505;
+    --text: #ffffff;
+}
+
+/* Hover — same gradient colors & angle for both themes, only fill color differs via --surface-hover */
+.retrofit-composer-action:hover {
+    --gradient-angle: 315deg;
+    --gradient-stops: #e52592 0%, #4285f4 35%, #9b51e0 80%;
+
+    background:
+        linear-gradient(var(--surface-hover), var(--surface-hover)) padding-box,
+        linear-gradient(var(--gradient-angle), var(--gradient-stops)) border-box;
+
+    box-shadow: var(
+        --md-sys-elevation-2,
+        0px 2px 6px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 3px 0px rgba(0, 0, 0, 0.1)
+    );
+}
+
+/* Click/Press — reuses whatever gradient angle+stops are active (default or hover), just swaps fill */
 .retrofit-composer-action:active {
-    transform: scale(0.98)
+    transform: scale(0.97);
+
+    background:
+        linear-gradient(var(--surface-active), var(--surface-active)) padding-box,
+        linear-gradient(var(--gradient-angle), var(--gradient-stops)) border-box;
 }

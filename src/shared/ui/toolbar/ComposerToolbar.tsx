@@ -3,7 +3,7 @@ import "./ComposerToolbar.css"
 
 export function ComposerToolbar() {
     return (
-        <div className="retrofit-toolbar">
+        <div className="retrofit-toolbar retrofit-root">
             <CapsuleButton 
                 icon="📚"
                 label="Prompt Library"
@@ -12,8 +12,7 @@ export function ComposerToolbar() {
 
             <CapsuleButton
                 icon="😳"
-                label="Diinjak cina?"
-                onClick={() => console.log("Prompt Library clicked")}
+                label="Dimas Mentai"
             />
         </div>
     );
