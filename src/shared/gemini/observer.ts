@@ -1,28 +1,20 @@
-// observer.ts houses the app's Mutation Observer.
-// it watches Gemini's DOM for changes and notifies Retrofit when a composer is made available after the SPA changes.
+import { getActiveComposerWrapper } from "./composer";
 
-import { getComposerHost } from "./composer";
+export function observeGeminiComposer(onComposerNeedsMount: () => void) {
+    function checkComposer() {
+        const wrapper = getActiveComposerWrapper();
+        if (!wrapper) return;
 
-export function observeGeminiComposer(onComposerAvailable: () => void) {
-    // keep it simple. it will just simply notify the app
-    let lastObservedComposer = !!getComposerHost();
-
-    const observer = new MutationObserver(() => {
-        const composerAvailable = Boolean(getComposerHost())
-
-        if (composerAvailable !== lastObservedComposer) {
-            if (composerAvailable) {
-                onComposerAvailable()
-            }
-
-            lastObservedComposer = composerAvailable
+        const hasToolbar = wrapper.querySelector("#retrofit-composer-toolbar");
+        if (!hasToolbar) {
+            onComposerNeedsMount();
         }
-    })
+    }
 
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    })
+    checkComposer();
 
-    return () => observer.disconnect()
+    const observer = new MutationObserver(() => checkComposer());
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
 }

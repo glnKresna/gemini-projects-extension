@@ -1,6 +1,20 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { App } from "./App";
 
+const composerRoots = new WeakMap<HTMLElement, Root>()
+
 export function mountComposerApp(container: HTMLElement) {
-    createRoot(container).render(<App />);
+    const existingRoot = composerRoots.get(container)
+    let renderRoot: Root
+
+    if (existingRoot !== undefined) {
+        renderRoot = existingRoot
+    } else {
+        const newRoot = createRoot(container)
+        composerRoots.set(container, newRoot)
+
+        renderRoot = newRoot
+    }
+
+    renderRoot.render(<App />)
 }

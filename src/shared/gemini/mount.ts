@@ -1,7 +1,7 @@
-import { getComposerWrapper } from "./composer";
+import { getActiveComposerWrapper } from "./composer";
 
 export function ensureComposerMount(): HTMLElement | null {
-    const wrapper = getComposerWrapper()
+    const wrapper = getActiveComposerWrapper()
     if (!wrapper) return null
 
     const root = wrapper.querySelector<HTMLElement>("#retrofit-composer-toolbar")
