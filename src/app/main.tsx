@@ -1,5 +1,6 @@
 import { createRoot, type Root } from "react-dom/client";
 import { App } from "./App";
+import "@/app/global.css"
 
 const composerRoots = new WeakMap<HTMLElement, Root>()
 

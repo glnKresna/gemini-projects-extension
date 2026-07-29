@@ -1,0 +1,23 @@
+.retrofit-root,
+.retrofit-root button,
+.retrofit-root input,
+.retrofit-root textarea,
+.retrofit-root select {
+
+    /* Font Weight Variables */
+    --retrofit-font-weight-regular: 400;
+    --retrofit-font-weight-medium: 500;
+    --retrofit-font-weight-bold: 700;
+
+    /* Font Baseline */
+    font-family:
+        "Google Sans Flex",
+        "Google Sans",
+        "Helvetica Neue",
+        sans-serif;
+
+    font-variation-settings:
+        "ROND" 0,
+        "slnt" 0,
+        "wdth" 92;
+}
