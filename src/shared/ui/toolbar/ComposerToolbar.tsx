@@ -1,19 +1,13 @@
-import { CapsuleButton } from "../buttons/capsule-button/CapsuleButton"
-import "./ComposerToolbar.css"
+import "./ComposerToolbar.css";
 
-export function ComposerToolbar() {
+interface ComposerToolbarProps {
+    children: React.ReactNode;
+}
+
+export function ComposerToolbar({children}: ComposerToolbarProps) {
     return (
         <div className="retrofit-toolbar retrofit-root">
-            <CapsuleButton 
-                icon="📚"
-                label="Prompt Library"
-                onClick={() => console.log("Prompt Library: clicked")}
-            />
-
-            <CapsuleButton
-                icon="😳"
-                label="Dimas Mentai"
-            />
+            {children}
         </div>
-    )
+    );
 }
