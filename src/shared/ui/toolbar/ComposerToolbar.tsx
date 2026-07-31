@@ -1,4 +1,4 @@
-import { CapsuleButton } from "../buttons/capsule-button/CapsuleButton";
+import { CapsuleButton } from "../buttons/capsule-button/CapsuleButton"
 import "./ComposerToolbar.css"
 
 export function ComposerToolbar() {
@@ -15,5 +15,5 @@ export function ComposerToolbar() {
                 label="Dimas Mentai"
             />
         </div>
-    );
+    )
 }

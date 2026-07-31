@@ -1,9 +1,9 @@
-import "./CapsuleButton.css";
+import "./CapsuleButton.css"
 
 type CapsuleButtonProps = {
     label: string
-    onClick?: () => void
     icon?: React.ReactNode
+    onClick?: () => void
 };
 
 export function CapsuleButton (props: CapsuleButtonProps) {

@@ -1,4 +1,4 @@
-import { getActiveComposerWrapper } from "./composer";
+import { getActiveComposerWrapper } from "./composer"
 
 export function ensureComposerMount(): HTMLElement | null {
     const wrapper = getActiveComposerWrapper()
