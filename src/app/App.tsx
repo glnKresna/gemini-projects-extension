@@ -1,21 +1,31 @@
-import { ComposerToolbar } from "@/shared/ui/toolbar/ComposerToolbar";
-
-import { ToolbarActionButton } from "@/shared/ui/buttons/toolbar-action-button/ToolbarActionButton";
+import { useState } from "react"
+import { ComposerToolbar } from "@/shared/ui/toolbar/ComposerToolbar"
+import { ToolbarActionButton } from "@/shared/ui/buttons/toolbar-action-button/ToolbarActionButton"
+import { PromptLibraryModal } from "@/features/prompt-library/components/PromptLibraryModal"
 
 export function App() {
-    return (
-        <ComposerToolbar>
-            <ToolbarActionButton
-                icon="📚"
-                label="Prompt Library"
-                onClick={() => console.log("Prompt Library")}
-            />
+    const [isPromptLibraryOpen, setPromptLibraryOpen] = useState(false)
 
-            <ToolbarActionButton
-                icon="✨"
-                label="Prompt Optimizer"
-                onClick={() => console.log("Prompt Optimizer")}
+    return (
+        <>
+            <ComposerToolbar>
+                <ToolbarActionButton
+                    icon="📚"
+                    label="Prompt Library"
+                    onClick={() => setPromptLibraryOpen(true)}
+                />
+
+                <ToolbarActionButton
+                    icon="✨"
+                    label="Prompt Optimizer"
+                    onClick={() => console.log("Prompt Optimizer")}
+                />
+            </ComposerToolbar>
+
+            <PromptLibraryModal
+                open={isPromptLibraryOpen}
+                onClose={() => setPromptLibraryOpen(false)}
             />
-        </ComposerToolbar>
-    );
+        </>
+    )
 }

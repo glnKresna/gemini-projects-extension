@@ -1,4 +1,4 @@
-import { getActiveComposerWrapper } from "./composer"
+import { getActiveComposerWrapper } from "./elements"
 
 export function observeGeminiComposer(onComposerNeedsMount: () => void) {
     function checkComposer() {
