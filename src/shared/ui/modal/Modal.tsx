@@ -1,20 +1,20 @@
-import type React from "react";
-import { createPortal } from "react-dom";
-import { getMainContentArea } from "@/shared/gemini/elements";
-import "./Modal.css";
+import type React from "react"
+import { createPortal } from "react-dom"
+import { getMainContentArea } from "@/shared/gemini/elements"
+import "./Modal.css"
 
 interface ModalProps {
-    open: boolean;
-    title: string;
-    onClose: () => void;
-    children: React.ReactNode;
+    open: boolean
+    title: string
+    onClose: () => void
+    children: React.ReactNode
 }
 
 export function Modal({open, title, onClose, children}: ModalProps) {
-    if (!open) return null;
+    if (!open) return null
 
-    const container = getMainContentArea();
-    if (!container) return null;
+    const container = getMainContentArea()
+    if (!container) return null
 
     return createPortal(
         <div className="retrofit-modal-overlay" onClick={onClose}>
@@ -36,5 +36,5 @@ export function Modal({open, title, onClose, children}: ModalProps) {
         </div>,
         
         container
-    );
+    )
 }
