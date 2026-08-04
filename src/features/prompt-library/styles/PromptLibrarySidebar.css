@@ -1,0 +1,37 @@
+.retrofit-prompt-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    padding: 25px 16px 0 18px;
+    border-right: 1px solid var(--border-color);
+}
+
+.retrofit-prompt-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.retrofit-prompt-sidebar-item {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s;
+    font-family: inherit;
+}
+
+.retrofit-prompt-sidebar-item:hover {
+    background-color: var(--selected-sidebar-item);
+}
+
+.retrofit-prompt-sidebar-item.selected {
+    background-color: var(--selected-sidebar-item);
+}

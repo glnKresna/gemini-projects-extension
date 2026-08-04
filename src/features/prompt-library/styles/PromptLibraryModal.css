@@ -1,0 +1,176 @@
+.retrofit-prompt-library-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Modal overrides specific for Prompt Library */
+.retrofit-modal:has(.retrofit-prompt-library-wrapper) {
+    --modal-bg: #FFFFFF;
+    --text-primary: #1E1E1E;
+    --text-secondary: #5C5C5C;
+    --card-bg: #F2F0F0;
+    --card-hover-bg: #E5E5E5;
+    --selected-sidebar-item: #E5E5E5;
+    --primary-action: #0B57D0;
+    --btn-text: #FFFFFF;
+    --border-color: rgba(0, 0, 0, 0.08);
+
+    border-radius: 40px;
+    background-color: var(--modal-bg);
+}
+
+body.dark-theme .retrofit-modal:has(.retrofit-prompt-library-wrapper),
+body[theme="dark"] .retrofit-modal:has(.retrofit-prompt-library-wrapper) {
+    --modal-bg: #1E1E1E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #C9CACA;
+    --card-bg: #272A2C;
+    --card-hover-bg: #2F2F2F;
+    --selected-sidebar-item: #2F2F2F;
+    --primary-action: #A8C7FA;
+    --btn-text: #1E1E1E;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Modal overrides specific for Prompt Library */
+.retrofit-modal:has(.retrofit-prompt-library-wrapper) {
+    height: 600px;
+    border-radius: 40px;
+    background-color: var(--modal-bg);
+}
+
+.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-title {
+    font-size: 20px;
+    font-weight: var(--retrofit-font-weight-medium);
+}
+
+.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+    padding-top: 30px;
+}
+
+.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-body {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.retrofit-prompt-library-wrapper {
+    flex: 1;
+    min-height: 0;
+}
+
+.retrofit-prompt-library-subtitle {
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
+    color: var(--text-primary);
+    margin: -3px 0 0 0;
+    padding-bottom: 30px;
+    padding-left: 28px;
+    padding-right: 28px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.retrofit-prompt-library-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.retrofit-prompt-library-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-left: 33px;
+    min-width: 0;
+}
+
+/* Header */
+.retrofit-prompt-library-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 19px;
+    margin-bottom: 18px;
+    padding-right: 33px;
+}
+
+.retrofit-prompt-library-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    padding: 0 16px;
+    height: 48px;
+    gap: 8px;
+    color: var(--text-secondary);
+}
+
+.retrofit-prompt-library-search .search-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.retrofit-prompt-library-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: var(--retrofit-font-weight-regular);
+    font-family: inherit;
+    flex: 1;
+    min-width: 0;
+}
+
+.retrofit-prompt-library-search input::placeholder {
+    color: var(--text-secondary);
+}
+
+.retrofit-prompt-library-new-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--primary-action);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 24px;
+    padding: 0 20px;
+    height: 48px;
+    font-size: 14px;
+    font-weight: var(--retrofit-font-weight-medium);
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.retrofit-prompt-library-new-btn svg {
+    font-size: 20px;
+}
+
+.retrofit-prompt-library-new-btn:hover {
+    filter: brightness(0.9);
+}
+
+/* Grid */
+.retrofit-prompt-library-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    overflow-y: auto;
+    padding-right: 33px;
+    padding-bottom: 24px;
+}
+
+.retrofit-prompt-library-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.retrofit-prompt-library-grid::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}

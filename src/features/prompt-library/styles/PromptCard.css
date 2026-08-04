@@ -1,0 +1,96 @@
+.retrofit-prompt-card {
+    background-color: var(--card-bg);
+    border-radius: 40px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 120px;
+    transition: background-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.retrofit-prompt-card:hover {
+    background-color: var(--card-hover-bg);
+}
+
+.retrofit-prompt-card-content {
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateY(0);
+}
+
+.retrofit-prompt-card:hover .retrofit-prompt-card-content {
+    transform: translateY(-12px);
+}
+
+.retrofit-prompt-card-title {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.retrofit-prompt-card-preview {
+    margin: 0;
+    font-size: 14px;
+    font-weight: var(--retrofit-font-weight-regular);
+    color: var(--text-secondary);
+    line-height: 1.4;
+    font-family: inherit;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.retrofit-prompt-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    opacity: 0;
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.retrofit-prompt-card:hover .retrofit-prompt-card-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.retrofit-prompt-card-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+}
+
+.retrofit-prompt-card-delete:hover {
+    color: var(--text-primary);
+}
+
+.retrofit-prompt-card-use {
+    background: transparent;
+    border: none;
+    color: var(--primary-action);
+    font-size: 14px;
+    font-weight: var(--retrofit-font-weight-medium);
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+}
+
+.retrofit-prompt-card-use:hover {
+    filter: brightness(1.2);
+}
