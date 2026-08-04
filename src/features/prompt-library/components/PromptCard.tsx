@@ -1,5 +1,3 @@
-import type React from "react"
-import { Icon } from "@iconify/react"
 import "../styles/PromptCard.css"
 
 export type PromptCardProps = {

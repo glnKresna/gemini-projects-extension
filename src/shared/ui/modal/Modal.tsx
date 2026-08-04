@@ -9,9 +9,10 @@ interface ModalProps {
     title: string
     onClose: () => void
     children: React.ReactNode
+    className?: string
 }
 
-export function Modal({open, title, onClose, children}: ModalProps) {
+export function Modal({open, title, onClose, children, className}: ModalProps) {
     const [render, setRender] = useState(open)
     const [isClosing, setIsClosing] = useState(false)
 
@@ -42,7 +43,7 @@ export function Modal({open, title, onClose, children}: ModalProps) {
             onClick={onClose}
             onAnimationEnd={handleAnimationEnd}
         >
-            <div className="retrofit-modal" onClick={(event) => event.stopPropagation()}>
+            <div className={`retrofit-modal ${className || ""}`.trim()} onClick={(event) => event.stopPropagation()}>
                 <header className="retrofit-modal-header">
                     <h2 className="retrofit-modal-title">
                         {title}

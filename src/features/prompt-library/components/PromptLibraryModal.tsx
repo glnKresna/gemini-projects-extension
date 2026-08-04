@@ -1,8 +1,9 @@
-import type React from "react"
+import { useState } from "react"
 import { Icon } from "@iconify/react"
 import { Modal } from "@/shared/ui/modal/Modal"
 import { PromptLibrarySidebar } from "./PromptLibrarySidebar"
 import { PromptCard } from "./PromptCard"
+import { NewPromptComposeModal } from "./NewPromptComposeModal"
 import "../styles/PromptLibraryModal.css"
 
 interface PromptLibraryModalProps {
@@ -11,8 +12,11 @@ interface PromptLibraryModalProps {
 }
 
 export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
+    const [isComposeOpen, setIsComposeOpen] = useState(false)
+
     return (
-        <Modal open={open} title="Prompt Library" onClose={onClose}>
+        <>
+            <Modal open={open} title="Prompt Library" onClose={onClose} className="retrofit-prompt-library-modal">
             <div className="retrofit-prompt-library-wrapper">
                 <p className="retrofit-prompt-library-subtitle">
                     Access ready-to-use templates and store up to 10 custom prompts.
@@ -27,7 +31,7 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
                                 <Icon icon="material-symbols:search-rounded" className="search-icon" />
                                 <input type="text" placeholder="Search prompt..." />
                             </div>
-                            <button className="retrofit-prompt-library-new-btn">
+                            <button className="retrofit-prompt-library-new-btn" onClick={() => setIsComposeOpen(true)}>
                                 <Icon icon="material-symbols:add-rounded" />
                                 New Prompt
                             </button>
@@ -68,6 +72,12 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
                     </div>
                 </div>
             </div>
-        </Modal>
+            </Modal>
+
+            <NewPromptComposeModal 
+                open={isComposeOpen} 
+                onClose={() => setIsComposeOpen(false)} 
+            />
+        </>
     )
 }

@@ -1,0 +1,148 @@
+.retrofit-new-prompt-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Modal sizing and theme specific for New Prompt Compose */
+.retrofit-new-prompt-modal {
+    --modal-bg: #FFFFFF;
+    --text-primary: #1E1E1E;
+    --text-secondary: #5C5C5C;
+    --primary-action: #0B57D0;
+    --btn-text: #FFFFFF;
+    --border-color: rgba(0, 0, 0, 0.12);
+    --input-bg: #FFFFFF;
+    --cancel-bg: transparent;
+    --cancel-text: #1E1E1E;
+    --disabled-bg: rgba(0, 0, 0, 0.12);
+    --disabled-text: rgba(0, 0, 0, 0.38);
+
+    border-radius: 40px;
+    background-color: var(--modal-bg);
+    
+    max-width: 600px;
+    height: auto;
+    max-height: 500px;
+}
+
+body.dark-theme .retrofit-new-prompt-modal,
+body[theme="dark"] .retrofit-new-prompt-modal {
+    --modal-bg: #1E1E1E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #C9CACA;
+    --primary-action: #A8C7FA;
+    --btn-text: #1E1E1E;
+    --border-color: rgba(255, 255, 255, 0.12);
+    --input-bg: #1E1E1E;
+    --cancel-bg: transparent;
+    --cancel-text: #FFFFFF;
+    --disabled-bg: rgba(255, 255, 255, 0.12);
+    --disabled-text: rgba(255, 255, 255, 0.38);
+}
+
+/* Header Override */
+.retrofit-new-prompt-modal .retrofit-modal-title {
+    font-size: 20px;
+    font-weight: var(--retrofit-font-weight-medium);
+}
+
+/* Form Layout */
+.retrofit-new-prompt-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 32px;
+}
+
+.retrofit-new-prompt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.retrofit-new-prompt-field label {
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.retrofit-new-prompt-field input,
+.retrofit-new-prompt-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: outline 0.2s, border-color 0.2s;
+    outline: 1px solid transparent;
+}
+
+.retrofit-new-prompt-field textarea {
+    height: 120px;
+    resize: none;
+}
+
+.retrofit-new-prompt-field input:focus,
+.retrofit-new-prompt-field textarea:focus {
+    outline: 1px solid var(--primary-action);
+    border-color: var(--primary-action);
+}
+
+.retrofit-new-prompt-field input::placeholder,
+.retrofit-new-prompt-field textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Actions Footer */
+.retrofit-new-prompt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.retrofit-new-prompt-cancel,
+.retrofit-new-prompt-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    height: 40px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: var(--retrofit-font-weight-medium);
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: filter 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.retrofit-new-prompt-cancel {
+    background-color: var(--cancel-bg);
+    color: var(--cancel-text);
+}
+
+.retrofit-new-prompt-cancel:hover {
+    background-color: var(--border-color);
+}
+
+.retrofit-new-prompt-save {
+    background-color: var(--primary-action);
+    color: var(--btn-text);
+}
+
+.retrofit-new-prompt-save:hover:not(:disabled) {
+    filter: brightness(0.9);
+}
+
+.retrofit-new-prompt-save:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+}

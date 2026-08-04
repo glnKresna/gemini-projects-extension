@@ -5,7 +5,7 @@
 }
 
 /* Modal overrides specific for Prompt Library */
-.retrofit-modal:has(.retrofit-prompt-library-wrapper) {
+.retrofit-prompt-library-modal {
     --modal-bg: #FFFFFF;
     --text-primary: #1E1E1E;
     --text-secondary: #5C5C5C;
@@ -20,8 +20,8 @@
     background-color: var(--modal-bg);
 }
 
-body.dark-theme .retrofit-modal:has(.retrofit-prompt-library-wrapper),
-body[theme="dark"] .retrofit-modal:has(.retrofit-prompt-library-wrapper) {
+body.dark-theme .retrofit-prompt-library-modal,
+body[theme="dark"] .retrofit-prompt-library-modal {
     --modal-bg: #1E1E1E;
     --text-primary: #FFFFFF;
     --text-secondary: #C9CACA;
@@ -34,24 +34,24 @@ body[theme="dark"] .retrofit-modal:has(.retrofit-prompt-library-wrapper) {
 }
 
 /* Modal overrides specific for Prompt Library */
-.retrofit-modal:has(.retrofit-prompt-library-wrapper) {
-    height: 600px;
+.retrofit-prompt-library-modal {
+    height: 625px;
     border-radius: 40px;
     background-color: var(--modal-bg);
 }
 
-.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-title {
+.retrofit-prompt-library-modal .retrofit-modal-title {
     font-size: 20px;
     font-weight: var(--retrofit-font-weight-medium);
 }
 
-.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-header {
+.retrofit-prompt-library-modal .retrofit-modal-header {
     border-bottom: none;
     padding-bottom: 0;
     padding-top: 30px;
 }
 
-.retrofit-modal:has(.retrofit-prompt-library-wrapper) .retrofit-modal-body {
+.retrofit-prompt-library-modal .retrofit-modal-body {
     padding: 0;
     overflow: hidden;
     display: flex;
@@ -66,7 +66,7 @@ body[theme="dark"] .retrofit-modal:has(.retrofit-prompt-library-wrapper) {
 .retrofit-prompt-library-subtitle {
     font-size: 16px;
     font-weight: var(--retrofit-font-weight-medium);
-    color: var(--text-primary);
+    color: var(--text-secondary);
     margin: -3px 0 0 0;
     padding-bottom: 30px;
     padding-left: 28px;
