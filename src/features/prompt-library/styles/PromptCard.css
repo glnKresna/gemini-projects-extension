@@ -69,15 +69,21 @@
 .retrofit-prompt-card-delete {
     background: transparent;
     border: none;
-    color: var(--text-secondary);
+    color: #E02F25;
     font-size: 14px;
+    font-weight: var(--retrofit-font-weight-medium);
     cursor: pointer;
     font-family: inherit;
     padding: 0;
 }
 
+body.dark-theme .retrofit-prompt-card-delete,
+body[theme="dark"] .retrofit-prompt-card-delete {
+    color: #ED8888;
+}
+
 .retrofit-prompt-card-delete:hover {
-    color: var(--text-primary);
+    filter: brightness(0.8);
 }
 
 .retrofit-prompt-card-use {
@@ -93,4 +99,96 @@
 
 .retrofit-prompt-card-use:hover {
     filter: brightness(1.2);
+}
+
+/* Delete Confirmation Modal */
+.retrofit-prompt-delete-modal {
+    --modal-bg: #FFFFFF;
+    --text-primary: #1E1E1E;
+    --btn-cancel-bg: transparent;
+    --btn-cancel-text: #1E1E1E;
+    --btn-delete-bg: #E02F25;
+    --btn-delete-text: #FFFFFF;
+    
+    border-radius: 24px;
+    background-color: var(--modal-bg);
+    max-width: 480px;
+    height: auto;
+}
+
+body.dark-theme .retrofit-prompt-delete-modal,
+body[theme="dark"] .retrofit-prompt-delete-modal {
+    --modal-bg: #1E1E1E;
+    --text-primary: #FFFFFF;
+    --btn-cancel-text: #FFFFFF;
+    --btn-delete-bg: #ED8888;
+    --btn-delete-text: #1E1E1E;
+}
+
+.retrofit-prompt-delete-modal .retrofit-modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.retrofit-prompt-delete-modal .retrofit-modal-body {
+    padding-top: 12px;
+}
+
+.retrofit-prompt-delete-modal .retrofit-modal-close {
+    display: none;
+}
+
+.retrofit-prompt-delete-modal .retrofit-modal-title {
+    font-size: 20px;
+    font-weight: var(--retrofit-font-weight-medium);
+}
+
+.retrofit-prompt-delete-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.retrofit-prompt-delete-desc {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.retrofit-prompt-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.retrofit-prompt-delete-confirm,
+.retrofit-prompt-delete-cancel {
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: filter 0.2s, background-color 0.2s;
+}
+
+.retrofit-prompt-delete-confirm {
+    background-color: var(--btn-delete-bg);
+    color: var(--btn-delete-text);
+}
+
+.retrofit-prompt-delete-confirm:hover {
+    filter: brightness(0.9);
+}
+
+.retrofit-prompt-delete-cancel {
+    background-color: var(--btn-cancel-bg);
+    color: var(--btn-cancel-text);
+}
+
+.retrofit-prompt-delete-cancel:hover {
+    background-color: rgba(128, 128, 128, 0.1);
 }

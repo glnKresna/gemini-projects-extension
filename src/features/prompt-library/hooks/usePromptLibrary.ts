@@ -1,0 +1,107 @@
+import { useState, useEffect, useCallback, useMemo } from "react"
+import type { Prompt } from "@/shared/types/types"
+import { get, set } from "@/shared/storage/storage"
+import { STORAGE_KEYS } from "@/shared/constants/storageKeys"
+import { TEMPLATE_PROMPTS } from "@/shared/constants/templatePrompts"
+
+
+export type PromptCategory = "all" | "template" | "custom"
+
+
+export function usePromptLibrary() {
+    const [customPrompts, setCustomPrompts] = useState<Prompt[]>([])
+    const [loading, setLoading] = useState(true)
+    const [searchQuery, setSearchQuery] = useState("")
+    const [selectedCategory, setSelectedCategory] = useState<PromptCategory>("all")
+
+    const savePrompts = useCallback(async (newPrompts: Prompt[]) => {
+        await set<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS, newPrompts)
+        setCustomPrompts(newPrompts)
+    }, [])
+
+    const reload = useCallback(async () => {
+        setLoading(true)
+        try {
+            const storedPrompts = await get<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS)
+            setCustomPrompts(storedPrompts ?? [])
+        } catch (error) {
+            console.error("Failed to load prompts", error)
+            setCustomPrompts([])
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    const addPrompt = useCallback(async (newPrompt: Prompt) => {
+        if (customPrompts.length >= 10) {
+            throw new Error("Maximum of 10 custom prompts allowed.")
+        }
+        
+        const updatedPrompts = [newPrompt, ...customPrompts]
+        await savePrompts(updatedPrompts)
+    }, [customPrompts, savePrompts])
+
+    const updatePrompt = useCallback(async (updatedPrompt: Prompt) => {
+        const updatedPrompts = customPrompts.map(p => 
+            p.id === updatedPrompt.id ? updatedPrompt : p
+        )
+        await savePrompts(updatedPrompts)
+    }, [customPrompts, savePrompts])
+
+    const deletePrompt = useCallback(async (id: string) => {
+        const updatedPrompts = customPrompts.filter(p => p.id !== id)
+        await savePrompts(updatedPrompts)
+    }, [customPrompts, savePrompts])
+
+    useEffect(() => {
+        reload()
+    }, [reload])
+
+    const allPrompts = useMemo(() => [...customPrompts, ...TEMPLATE_PROMPTS], [customPrompts])
+
+    const displayedPrompts = useMemo(() => {
+        let filtered = allPrompts
+
+        switch (selectedCategory) {
+            case "template":
+                filtered = filtered.filter(
+                    prompt => prompt.source === "template"
+                )
+                break
+
+            case "custom":
+                filtered = filtered.filter(
+                    prompt => prompt.source === "custom"
+                )
+                break
+
+            default:
+                break
+        }
+
+        const query = searchQuery.trim().toLowerCase()
+
+        if (!query) {
+            return filtered
+        }
+
+        return filtered.filter(prompt =>
+            prompt.title.toLowerCase().includes(query) ||
+            prompt.content.toLowerCase().includes(query)
+        )
+    }, [allPrompts, selectedCategory, searchQuery])
+
+    return {
+        prompts: allPrompts,
+        displayedPrompts,
+        searchQuery,
+        setSearchQuery,
+        loading,
+        reload,
+        addPrompt,
+        updatePrompt,
+        deletePrompt,
+        selectedCategory,
+        setSelectedCategory
+    }
+}

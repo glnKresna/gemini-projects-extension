@@ -47,6 +47,19 @@ body[theme="dark"] .retrofit-new-prompt-modal {
     font-weight: var(--retrofit-font-weight-medium);
 }
 
+.retrofit-new-prompt-modal .retrofit-modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.retrofit-new-prompt-modal .retrofit-modal-body {
+    padding-top: 16px;
+}
+
+.retrofit-new-prompt-modal .retrofit-modal-close {
+    display: none;
+}
+
 /* Form Layout */
 .retrofit-new-prompt-form {
     display: flex;
@@ -97,6 +110,14 @@ body[theme="dark"] .retrofit-new-prompt-modal {
 .retrofit-new-prompt-field input::placeholder,
 .retrofit-new-prompt-field textarea::placeholder {
     color: var(--text-secondary);
+}
+
+/* Error Text */
+.retrofit-error-text {
+    color: #ED8888;
+    font-size: 14px;
+    margin: 0 0 16px 0;
+    text-align: right;
 }
 
 /* Actions Footer */

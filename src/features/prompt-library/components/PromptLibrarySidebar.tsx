@@ -1,21 +1,28 @@
-import { useState } from "react"
+import type { PromptCategory } from "../hooks/usePromptLibrary"
 import "../styles/PromptLibrarySidebar.css"
 
-export function PromptLibrarySidebar() {
-    const [selected, setSelected] = useState("Recent")
+interface PromptLibrarySidebarProps {
+    selectedCategory: PromptCategory
+    onCategoryChange: (category: PromptCategory) => void
+}
 
-    const menuItems = ["Recent", "All Prompts", "Template Prompts", "Your Prompts"]
+export function PromptLibrarySidebar({ selectedCategory, onCategoryChange }: PromptLibrarySidebarProps) {
+    const menuItems: { label: string; value: PromptCategory }[] = [
+        { label: "All Prompts", value: "all" },
+        { label: "Template Prompts", value: "template" },
+        { label: "Your Prompts", value: "custom" },
+    ]
 
     return (
         <aside className="retrofit-prompt-sidebar">
             <nav className="retrofit-prompt-sidebar-nav">
                 {menuItems.map((item) => (
                     <button
-                        key={item}
-                        className={`retrofit-prompt-sidebar-item ${selected === item ? "selected" : ""}`}
-                        onClick={() => setSelected(item)}
+                        key={item.value}
+                        className={`retrofit-prompt-sidebar-item ${selectedCategory === item.value ? "selected" : ""}`}
+                        onClick={() => onCategoryChange(item.value)}
                     >
-                        {item}
+                        {item.label}
                     </button>
                 ))}
             </nav>

@@ -21,6 +21,11 @@ export function getActiveComposer() {
     return document.querySelector<HTMLElement>(GEMINI_SELECTOR.composer)
 }
 
+export function getActiveComposerEditor(): HTMLDivElement | null {
+    return document.querySelector<HTMLDivElement>(
+        GEMINI_SELECTOR.composerEditor
+    )
+}
 
 // ========================= Select Gemini content area =========================
 export function getMainContentArea() {

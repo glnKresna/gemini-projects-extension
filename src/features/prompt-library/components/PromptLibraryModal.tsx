@@ -4,6 +4,10 @@ import { Modal } from "@/shared/ui/modal/Modal"
 import { PromptLibrarySidebar } from "./PromptLibrarySidebar"
 import { PromptCard } from "./PromptCard"
 import { NewPromptComposeModal } from "./NewPromptComposeModal"
+import { usePromptLibrary } from "../hooks/usePromptLibrary"
+import { Snackbar } from "@/shared/ui/snackbar/Snackbar"
+import type { Prompt } from "@/shared/types/types"
+import { insertPrompt } from "@/shared/gemini/composer"
 import "../styles/PromptLibraryModal.css"
 
 interface PromptLibraryModalProps {
@@ -13,6 +17,38 @@ interface PromptLibraryModalProps {
 
 export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
     const [isComposeOpen, setIsComposeOpen] = useState(false)
+    const [snackbarMessage, setSnackbarMessage] = useState("")
+    const { 
+        displayedPrompts, 
+        searchQuery, 
+        setSearchQuery, 
+        addPrompt, 
+        deletePrompt,
+        selectedCategory,
+        setSelectedCategory
+    } = usePromptLibrary()
+
+    const handleAddPrompt = async (prompt: Prompt) => {
+        await addPrompt(prompt)
+        setSnackbarMessage("Prompt saved successfully")
+    }
+
+    const handleDeletePrompt = async (id: string) => {
+        await deletePrompt(id)
+        setSnackbarMessage("Prompt deleted")
+    }
+
+    const handleUsePrompt = (content: string) => {
+        const success = insertPrompt(content)
+
+        if (!success) {
+            setSnackbarMessage("Unable to find Gemini prompt input.")
+            return
+        }
+
+        onClose()
+        setSnackbarMessage("Prompt inserted")
+    }
 
     return (
         <>
@@ -23,13 +59,21 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
                 </p>
                 
                 <div className="retrofit-prompt-library-layout">
-                    <PromptLibrarySidebar />
+                    <PromptLibrarySidebar 
+                        selectedCategory={selectedCategory}
+                        onCategoryChange={setSelectedCategory}
+                    />
                     
                     <div className="retrofit-prompt-library-main">
                         <header className="retrofit-prompt-library-header">
                             <div className="retrofit-prompt-library-search">
                                 <Icon icon="material-symbols:search-rounded" className="search-icon" />
-                                <input type="text" placeholder="Search prompt..." />
+                                <input 
+                                    type="text" 
+                                    placeholder="Search prompt..." 
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                />
                             </div>
                             <button className="retrofit-prompt-library-new-btn" onClick={() => setIsComposeOpen(true)}>
                                 <Icon icon="material-symbols:add-rounded" />
@@ -38,36 +82,16 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
                         </header>
                         
                         <div className="retrofit-prompt-library-grid">
-                            <PromptCard 
-                                title="Summarize Text" 
-                                preview="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur faucibus at mi eu rhoncus. Phasellus hendrerit nisi eu nisl vehicula euismod. Donec scelerisque ultrices nisl et aliquet. Vivamus sit amet leo non ipsum porttitor tempus at vel nisi. Duis venenatis orci eros, sit amet placerat leo mattis vel. Praesent accumsan, lectus eget pellentesque commodo, purus libero ornare neque, ut rutrum nisl tellus aliquet leo. Phasellus dolor ligula, suscipit id tellus in, tempus condimentum est. Aliquam eu orci eget dui eleifend tincidunt ut sit amet odio. Nam non justo nibh. Vivamus sit amet dapibus ipsum, ut ultrices massa. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Aliquam facilisis nulla sapien. Curabitur varius luctus neque, a ultrices lectus accumsan et." 
-                                variant="template" 
-                            />
-                            <PromptCard 
-                                title="Explain Concept" 
-                                preview="Explain this concept in simple terms so that a beginner can easily understand it." 
-                                variant="template" 
-                            />
-                            <PromptCard 
-                                title="Generate Ideas" 
-                                preview="Generate creative ideas or brainstorm solutions for the given problem or topic." 
-                                variant="template" 
-                            />
-                            <PromptCard 
-                                title="Rewrite Tone" 
-                                preview="Rewrite the following text to have a more professional and formal tone." 
-                                variant="template" 
-                            />
-                            <PromptCard 
-                                title="Extract Data" 
-                                preview="Extract key data points from the provided text and format them as a table." 
-                                variant="template" 
-                            />
-                            <PromptCard 
-                                title="Fix Grammar" 
-                                preview="Review the text for grammatical errors and provide a corrected version." 
-                                variant="template" 
-                            />
+                            {displayedPrompts.map(prompt => (
+                                <PromptCard 
+                                    key={prompt.id}
+                                    title={prompt.title} 
+                                    preview={prompt.content} 
+                                    variant={prompt.source} 
+                                    onDelete={() => handleDeletePrompt(prompt.id)}
+                                    onUse={() => handleUsePrompt(prompt.content)}
+                                />
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -77,6 +101,13 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
             <NewPromptComposeModal 
                 open={isComposeOpen} 
                 onClose={() => setIsComposeOpen(false)} 
+                onSave={handleAddPrompt}
+            />
+
+            <Snackbar 
+                open={!!snackbarMessage} 
+                message={snackbarMessage} 
+                onClose={() => setSnackbarMessage("")} 
             />
         </>
     )

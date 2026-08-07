@@ -1,0 +1,56 @@
+.retrofit-snackbar {
+    --snackbar-bg: #F2F0F0;
+    --snackbar-text: #1E1E1E;
+
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    pointer-events: none;
+    animation: retrofit-snackbar-slide-up 0.3s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+body.dark-theme .retrofit-snackbar,
+body[theme="dark"] .retrofit-snackbar {
+    --snackbar-bg: #272A2C;
+    --snackbar-text: #FFFFFF;
+}
+
+.retrofit-snackbar.closing {
+    animation: retrofit-snackbar-slide-down 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.retrofit-snackbar-content {
+    background-color: var(--snackbar-bg);
+    color: var(--snackbar-text);
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-regular);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    font-family: inherit;
+    text-align: center;
+}
+
+@keyframes retrofit-snackbar-slide-up {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 24px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes retrofit-snackbar-slide-down {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, 24px);
+    }
+}
