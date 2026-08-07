@@ -4,6 +4,7 @@ export const GEMINI_SELECTOR = {
     composer: ".text-input-field",
 
     mainContentArea: "bard-sidenav-content",
+    sidebar: "bard-sidenav",
 
     composerEditor: "rich-textarea .ql-editor[contenteditable='true']",
 } as const

@@ -1,6 +1,6 @@
 import type React from "react"
 import { createPortal } from "react-dom"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { getMainContentArea } from "@/shared/gemini/elements"
 import "./Modal.css"
 
@@ -15,6 +15,7 @@ interface ModalProps {
 export function Modal({open, title, onClose, children, className}: ModalProps) {
     const [render, setRender] = useState(open)
     const [isClosing, setIsClosing] = useState(false)
+    const overlayMouseDownRef = useRef(false)
 
     useEffect(() => {
         if (open) {
@@ -40,7 +41,17 @@ export function Modal({open, title, onClose, children, className}: ModalProps) {
     return createPortal(
         <div 
             className={`retrofit-modal-overlay retrofit-root ${isClosing ? "closing" : ""}`} 
-            onClick={onClose}
+            onMouseDown={(e) => {
+                if (e.target === e.currentTarget) {
+                    overlayMouseDownRef.current = true
+                }
+            }}
+            onMouseUp={(e) => {
+                if (e.target === e.currentTarget && overlayMouseDownRef.current) {
+                    onClose()
+                }
+                overlayMouseDownRef.current = false
+            }}
             onAnimationEnd={handleAnimationEnd}
         >
             <div className={`retrofit-modal ${className || ""}`.trim()} onClick={(event) => event.stopPropagation()}>

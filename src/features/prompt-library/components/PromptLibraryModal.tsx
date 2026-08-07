@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Icon } from "@iconify/react"
 import { Modal } from "@/shared/ui/modal/Modal"
 import { PromptLibrarySidebar } from "./PromptLibrarySidebar"
@@ -8,6 +8,7 @@ import { usePromptLibrary } from "../hooks/usePromptLibrary"
 import { Snackbar } from "@/shared/ui/snackbar/Snackbar"
 import type { Prompt } from "@/shared/types/types"
 import { insertPrompt } from "@/shared/gemini/composer"
+import { getSidebar } from "@/shared/gemini/elements"
 import "../styles/PromptLibraryModal.css"
 
 interface PromptLibraryModalProps {
@@ -28,9 +29,30 @@ export function PromptLibraryModal({ open, onClose }: PromptLibraryModalProps) {
         setSelectedCategory
     } = usePromptLibrary()
 
+    useEffect(() => {
+        if (!open) return
+
+        const handleDocumentClick = (e: MouseEvent) => {
+            const sidebar = getSidebar()
+            if (sidebar && sidebar.contains(e.target as Node)) {
+                onClose()
+            }
+        }
+
+        document.addEventListener("mousedown", handleDocumentClick)
+        return () => {
+            document.removeEventListener("mousedown", handleDocumentClick)
+        }
+    }, [open, onClose])
+
     const handleAddPrompt = async (prompt: Prompt) => {
-        await addPrompt(prompt)
-        setSnackbarMessage("Prompt saved successfully")
+        try {
+            await addPrompt(prompt)
+            setSnackbarMessage("Prompt saved successfully")
+        } catch (error) {
+            setSnackbarMessage("Cannot save new prompts. You have reached the maximum limit of 10 custom prompts.")
+            throw error
+        }
     }
 
     const handleDeletePrompt = async (id: string) => {

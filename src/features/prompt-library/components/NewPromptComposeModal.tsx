@@ -12,7 +12,6 @@ interface NewPromptComposeModalProps {
 export function NewPromptComposeModal({ open, onClose, onSave }: NewPromptComposeModalProps) {
     const [title, setTitle] = useState("")
     const [promptContent, setPromptContent] = useState("")
-    const [error, setError] = useState<string | null>(null)
 
     const isSaveDisabled = !title.trim() || !promptContent.trim()
 
@@ -20,7 +19,6 @@ export function NewPromptComposeModal({ open, onClose, onSave }: NewPromptCompos
         if (isSaveDisabled || !onSave) return
         
         try {
-            setError(null)
             const newPrompt: Prompt = {
                 id: crypto.randomUUID(),
                 title: title.trim(),
@@ -36,7 +34,7 @@ export function NewPromptComposeModal({ open, onClose, onSave }: NewPromptCompos
             setPromptContent("")
             onClose()
         } catch (err) {
-            setError(err instanceof Error ? err.message : "Failed to save prompt")
+            // Parent handles error UI, we just prevent closing
         }
     }
 
@@ -66,8 +64,6 @@ export function NewPromptComposeModal({ open, onClose, onSave }: NewPromptCompos
                         />
                     </div>
                 </div>
-
-                {error && <p className="retrofit-error-text">{error}</p>}
 
                 <div className="retrofit-new-prompt-actions">
                     <button className="retrofit-new-prompt-cancel" onClick={onClose}>

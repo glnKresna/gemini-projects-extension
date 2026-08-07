@@ -31,3 +31,7 @@ export function getActiveComposerEditor(): HTMLDivElement | null {
 export function getMainContentArea() {
     return document.querySelector<HTMLElement>(GEMINI_SELECTOR.mainContentArea)
 }
+
+export function getSidebar() {
+    return document.querySelector<HTMLElement>(GEMINI_SELECTOR.sidebar)
+}
