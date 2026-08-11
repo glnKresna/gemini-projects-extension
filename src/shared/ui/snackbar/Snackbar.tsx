@@ -13,15 +13,17 @@ interface SnackbarProps {
 export function Snackbar({ open, message, duration = 3000, onClose }: SnackbarProps) {
     const [render, setRender] = useState(open)
     const [isClosing, setIsClosing] = useState(false)
+    const [prevOpen, setPrevOpen] = useState(open)
 
-    useEffect(() => {
+    if (open !== prevOpen) {
+        setPrevOpen(open)
         if (open) {
             setRender(true)
             setIsClosing(false)
         } else if (render) {
             setIsClosing(true)
         }
-    }, [open, render])
+    }
 
     useEffect(() => {
         let timeoutId: number

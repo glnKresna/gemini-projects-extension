@@ -1,6 +1,6 @@
 import type React from "react"
 import { createPortal } from "react-dom"
-import { useState, useEffect, useRef } from "react"
+import { useState, useRef } from "react"
 import { getMainContentArea } from "@/shared/gemini/elements"
 import "./Modal.css"
 
@@ -15,16 +15,18 @@ interface ModalProps {
 export function Modal({open, title, onClose, children, className}: ModalProps) {
     const [render, setRender] = useState(open)
     const [isClosing, setIsClosing] = useState(false)
+    const [prevOpen, setPrevOpen] = useState(open)
     const overlayMouseDownRef = useRef(false)
 
-    useEffect(() => {
+    if (open !== prevOpen) {
+        setPrevOpen(open)
         if (open) {
             setRender(true)
             setIsClosing(false)
         } else if (render) {
             setIsClosing(true)
         }
-    }, [open, render])
+    }
 
     const handleAnimationEnd = (e: React.AnimationEvent) => {
         if (e.target === e.currentTarget && isClosing) {

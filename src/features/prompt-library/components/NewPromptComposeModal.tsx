@@ -33,7 +33,7 @@ export function NewPromptComposeModal({ open, onClose, onSave }: NewPromptCompos
             setTitle("")
             setPromptContent("")
             onClose()
-        } catch (err) {
+        } catch {
             // Parent handles error UI, we just prevent closing
         }
     }

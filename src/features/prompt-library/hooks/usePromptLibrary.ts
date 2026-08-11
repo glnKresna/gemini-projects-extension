@@ -39,27 +39,29 @@ export function usePromptLibrary() {
     }, [])
 
     const addPrompt = useCallback(async (newPrompt: Prompt) => {
-        if (customPrompts.length >= 10) {
+        const currentPrompts = customPromptsRef.current
+        if (currentPrompts.length >= 10) {
             throw new Error("Maximum of 10 custom prompts allowed.")
         }
         
-        const updatedPrompts = [newPrompt, ...customPrompts]
+        const updatedPrompts = [newPrompt, ...currentPrompts]
         await savePrompts(updatedPrompts)
-    }, [customPrompts, savePrompts])
+    }, [savePrompts])
 
     const updatePrompt = useCallback(async (updatedPrompt: Prompt) => {
-        const updatedPrompts = customPrompts.map(p => 
+        const updatedPrompts = customPromptsRef.current.map(p => 
             p.id === updatedPrompt.id ? updatedPrompt : p
         )
         await savePrompts(updatedPrompts)
-    }, [customPrompts, savePrompts])
+    }, [savePrompts])
 
     const deletePrompt = useCallback(async (id: string) => {
-        const updatedPrompts = customPrompts.filter(p => p.id !== id)
+        const updatedPrompts = customPromptsRef.current.filter(p => p.id !== id)
         await savePrompts(updatedPrompts)
-    }, [customPrompts, savePrompts])
+    }, [savePrompts])
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         reload()
     }, [reload])
 
