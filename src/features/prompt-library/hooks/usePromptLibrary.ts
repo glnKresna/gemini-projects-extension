@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback, useMemo } from "react"
-import type { Prompt } from "@/shared/types/types"
+import { useState, useEffect, useCallback, useMemo, useRef } from "react"
 import { get, set } from "@/shared/storage/storage"
 import { STORAGE_KEYS } from "@/shared/constants/storageKeys"
 import { TEMPLATE_PROMPTS } from "@/shared/constants/templatePrompts"
+import type { Prompt } from "@/shared/types/types"
 
 
 export type PromptCategory = "all" | "template" | "custom"
@@ -10,12 +10,18 @@ export type PromptCategory = "all" | "template" | "custom"
 
 export function usePromptLibrary() {
     const [customPrompts, setCustomPrompts] = useState<Prompt[]>([])
+    const customPromptsRef = useRef(customPrompts)
     const [loading, setLoading] = useState(true)
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedCategory, setSelectedCategory] = useState<PromptCategory>("all")
 
+    useEffect(() => {
+        customPromptsRef.current = customPrompts
+    }, [customPrompts])
+
     const savePrompts = useCallback(async (newPrompts: Prompt[]) => {
         await set<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS, newPrompts)
+        customPromptsRef.current = newPrompts
         setCustomPrompts(newPrompts)
     }, [])
 
