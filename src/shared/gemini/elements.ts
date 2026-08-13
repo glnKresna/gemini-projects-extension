@@ -13,7 +13,7 @@ export function getActiveComposerWrapper(): HTMLElement | null {
 
     const visibleWrapper = wrappers.find(
         (element) => element.offsetParent !== null || element.offsetWidth > 0 || element.offsetHeight > 0
-    ) // This could be a reusable helper if other ActiveComposer functions requires this algorithm as well
+    )
     return visibleWrapper || wrappers[0]
 }
 

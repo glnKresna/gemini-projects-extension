@@ -10,9 +10,17 @@
         "default_popup": "index.html"
     },
 
-    "content_scripts": [{
-        "matches": ["https://gemini.google.com/*"],
-        "js": ["src/entrypoint/content.tsx"],
-        "run_at": "document_end"
-    }]
+    "content_scripts": [
+        {
+            "matches": ["https://gemini.google.com/*"],
+            "js": ["src/entrypoint/content.tsx"],
+            "run_at": "document_end"
+        },
+        {
+            "matches": ["https://gemini.google.com/*"],
+            "js": ["src/entrypoint/interceptor.iife.ts"],
+            "world": "MAIN",
+            "run_at": "document_start"
+        }
+    ]
 }
