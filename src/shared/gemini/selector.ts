@@ -1,13 +1,27 @@
 export const GEMINI_SELECTOR = {
+    // Composer
     composerHost: "input-container",
     composerWrapper: ".input-area-container",
     composer: ".text-input-field",
+    composerEditor: "rich-textarea .ql-editor[contenteditable='true']",
 
+    // Sidebar
     mainContentArea: "bard-sidenav-content",
     sidebar: "bard-sidenav",
 
-    composerEditor: "rich-textarea .ql-editor[contenteditable='true']",
-
+    // Conversation list
+    conversationList: "mat-nav-list",
     conversationItem: "gem-nav-list-item[data-test-id='conversation']",
     conversationLink: "a[href^='/app/']",
+
+    // Conversation item
+    conversationLeadingIcon: ".leading-icon-container",
+    conversationTrailingMenu: ".hovered-trailing-content",
+    conversationTitle: ".title-text",
+
+    // Recent section
+    recentHeader: ".expandable-section-header-row",
+    recentHeaderButton: ".expandable-section-header",
+    recentHeaderTitle: ".expandable-section-title",
+    recentHeaderActions: ".expandable-section-header-actions",
 } as const
