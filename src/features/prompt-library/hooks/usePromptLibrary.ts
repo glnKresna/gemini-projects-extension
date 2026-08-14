@@ -15,31 +15,44 @@ export function usePromptLibrary() {
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedCategory, setSelectedCategory] = useState<PromptCategory>("all")
 
+    const isMounted = useRef(true)
+    useEffect(() => {
+        return () => {
+            isMounted.current = false
+        }
+    }, [])
+
     useEffect(() => {
         customPromptsRef.current = customPrompts
     }, [customPrompts])
 
     const savePrompts = useCallback(async (newPrompts: Prompt[]) => {
-        await set<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS, newPrompts)
-        customPromptsRef.current = newPrompts
-        setCustomPrompts(newPrompts)
+        try {
+            await set<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS, newPrompts)
+            customPromptsRef.current = newPrompts
+            if (isMounted.current) setCustomPrompts(newPrompts)
+        } catch (error) {
+            console.error("Failed to save prompts to storage:", error)
+            throw error 
+        }
     }, [])
 
     const reload = useCallback(async () => {
         setLoading(true)
         try {
             const storedPrompts = await get<Prompt[]>("sync", STORAGE_KEYS.PROMPT_LIBRARY.CUSTOM_PROMPTS)
-            setCustomPrompts(storedPrompts ?? [])
+            if (isMounted.current) setCustomPrompts(storedPrompts ?? [])
         } catch (error) {
             console.error("Failed to load prompts", error)
-            setCustomPrompts([])
+            if (isMounted.current) setCustomPrompts([])
         } finally {
-            setLoading(false)
+            if (isMounted.current) setLoading(false)
         }
     }, [])
 
     const addPrompt = useCallback(async (newPrompt: Prompt) => {
         const currentPrompts = customPromptsRef.current
+
         if (currentPrompts.length >= 10) {
             throw new Error("Maximum of 10 custom prompts allowed.")
         }
@@ -72,19 +85,13 @@ export function usePromptLibrary() {
 
         switch (selectedCategory) {
             case "template":
-                filtered = filtered.filter(
-                    prompt => prompt.source === "template"
-                )
-                break
-
+            filtered = filtered.filter(prompt => prompt.source === "template")
+            break
             case "custom":
-                filtered = filtered.filter(
-                    prompt => prompt.source === "custom"
-                )
-                break
-
+            filtered = filtered.filter(prompt => prompt.source === "custom")
+            break
             default:
-                break
+            break
         }
 
         const query = searchQuery.trim().toLowerCase()
@@ -93,10 +100,12 @@ export function usePromptLibrary() {
             return filtered
         }
 
-        return filtered.filter(prompt =>
-            prompt.title.toLowerCase().includes(query) ||
-            prompt.content.toLowerCase().includes(query)
-        )
+        return filtered.filter(prompt => {
+            const matchesTitle = prompt.title.toLowerCase().includes(query)
+            if (matchesTitle) return true // Early exit
+
+            return prompt.content.toLowerCase().includes(query)
+        })
     }, [allPrompts, selectedCategory, searchQuery])
 
     return {
