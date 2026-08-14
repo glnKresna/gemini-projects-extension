@@ -43,7 +43,16 @@ function extractConversationId(anchor: HTMLAnchorElement): string | null {
  * every conversation the user has if they haven't scrolled through them.
  */
 export function getConversationList(): ConversationListEntry[] {
-    const items = document.querySelectorAll<HTMLElement>(GEMINI_SELECTOR.conversationItem)
+    const recentButton = document.querySelector(GEMINI_SELECTOR.recentHeader)
+    if (!recentButton) return []
+
+    const contentId = recentButton.getAttribute("aria-controls")
+    if (!contentId) return []
+
+    const recentContent = document.getElementById(contentId)
+    if (!recentContent) return []
+
+    const items = recentContent.querySelectorAll<HTMLElement>(GEMINI_SELECTOR.conversationItem)
 
     const entries: ConversationListEntry[] = []
 
@@ -55,6 +64,8 @@ export function getConversationList(): ConversationListEntry[] {
         if (!id) return
 
         const title = anchor.getAttribute("aria-label") ?? ""
+        
+        console.log("[BulkAction] title:", title, "id:", id);
 
         entries.push({ id, title, element: item })
     })

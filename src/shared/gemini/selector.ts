@@ -20,7 +20,7 @@ export const GEMINI_SELECTOR = {
     conversationTitle: ".title-text",
 
     // Recent section
-    recentHeader: ".expandable-section-header-row",
+    recentHeader: 'button[aria-controls="sidenav-section-content-chats"]',
     recentHeaderButton: ".expandable-section-header",
     recentHeaderTitle: ".expandable-section-title",
     recentHeaderActions: ".expandable-section-header-actions",

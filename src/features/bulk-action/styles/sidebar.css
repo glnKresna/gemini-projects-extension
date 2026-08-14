@@ -1,0 +1,98 @@
+/* --- Bulk Selection Header --- */
+.retrofit-bulk-header-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--gm3-sys-color-on-surface, #1f1f1f);
+    transition: background-color 0.2s ease;
+    user-select: none;
+}
+
+.retrofit-bulk-header-action:hover {
+    background-color: var(--gm3-sys-color-surface-variant, #e1e3e1);
+}
+
+.retrofit-bulk-header-icon {
+    display: none;
+    font-size: 20px;
+}
+
+.retrofit-bulk-header-action:hover .retrofit-bulk-header-icon {
+    display: block;
+}
+
+.retrofit-bulk-header-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* --- Bulk Toolbar --- */
+.retrofit-bulk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 8px;
+    margin: 8px 16px;
+    background-color: var(--gm3-sys-color-surface-container, #f3f4f6);
+    border-radius: 12px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.retrofit-bulk-toolbar.hidden {
+    display: none; /* simple hide for skeleton */
+}
+
+.retrofit-bulk-toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--gm3-sys-color-on-surface-variant, #444746);
+    font-size: 24px;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* --- Retrofit Leading Slot --- */
+.retrofit-leading-slot {
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Conversation Leading Icon --- */
+.retrofit-conversation-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--gm3-sys-color-on-surface-variant, #444746);
+}
+
+.retrofit-icon-default {
+    display: block;
+    font-size: 20px;
+}
+
+.retrofit-icon-hover,
+.retrofit-icon-selected {
+    display: none;
+    font-size: 20px;
+}
+
+/* We rely on Gemini's native list item hover state */
+gem-nav-list-item[data-test-id='conversation']:hover .retrofit-icon-default {
+    display: none;
+}
+
+gem-nav-list-item[data-test-id='conversation']:hover .retrofit-icon-hover {
+    display: block;
+}

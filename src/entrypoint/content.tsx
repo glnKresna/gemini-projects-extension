@@ -1,6 +1,8 @@
-import { ensureComposerMount } from "@/shared/gemini/mount"
-import { mountComposerApp } from "@/app/main"
-import { observeGeminiComposer } from "@/shared/gemini/observer"
+console.log("[Retrofit] content.tsx loaded");
+
+import { ensureComposerMount, ensureSidebarMount } from "@/shared/gemini/mount"
+import { mountComposerApp, mountSidebarApp } from "@/app/main"
+import { observeGeminiComposer, observeGeminiSidebar } from "@/shared/gemini/observer"
 import { listenForBatchExecuteSessions } from "@/features/bulk-action/session"
 
 function ensureToolbarMounted() {
@@ -10,10 +12,26 @@ function ensureToolbarMounted() {
     mountComposerApp(mount)
 }
 
-listenForBatchExecuteSessions()
-ensureToolbarMounted()
+function ensureSidebarMounted() {
+    console.log("[Content] ensureSidebarMounted()");
+    const mount = ensureSidebarMount()
+    if (!mount) return
 
+    mountSidebarApp(mount)
+}
+
+listenForBatchExecuteSessions()
+
+// Composer
+ensureToolbarMounted()
 observeGeminiComposer(() => {
-    console.log("Observer fired");
+    console.log("Composer observer fired");
     ensureToolbarMounted()
+})
+
+// Sidebar
+ensureSidebarMounted()
+observeGeminiSidebar(() => {
+    console.log("Sidebar observer fired");
+    ensureSidebarMounted()
 })
