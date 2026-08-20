@@ -1,32 +1,115 @@
-/* --- Bulk Selection Header --- */
-.retrofit-bulk-header-action {
+/* --- Retrofit Sidebar Header --- */
+.retrofit-sidebar-header-container {
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0 12px 8px; /* Moved background 8px to the right */
+    background-color: #F2F0F0;
+    border-radius: 20px;
+    width: 268px; /* Adjusted width to compensate for the 8px margin */
+    box-sizing: border-box;
+}
+
+.retrofit-sidebar-header-container.is-sticky {
+    position: fixed;
+    top: 164px;
+    z-index: 100;
+    background-color: transparent !important;
+}
+
+/* Stitched gradient mask (bottom layer) */
+.retrofit-sidebar-header-container.is-sticky::before {
+    content: "";
+    position: absolute;
+    top: -8px; /* Cover the top margin gap */
+    left: -8px; /* Cover the left margin gap */
+    width: 276px; /* Full width of the sidebar */
+    height: calc(100% + 40px); /* 100% + 8px top + 32px bottom fade */
+    background: linear-gradient(
+        to bottom, 
+        #FFFFFF 0%, 
+        #FFFFFF calc(100% - 32px), 
+        transparent 100%
+    );
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Container pill background (middle layer) */
+.retrofit-sidebar-header-container.is-sticky::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #F2F0F0;
+    border-radius: 20px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body.dark-theme .retrofit-sidebar-header-container,
+body[theme="dark"] .retrofit-sidebar-header-container {
+    background-color: #171717;
+}
+
+body.dark-theme .retrofit-sidebar-header-container.is-sticky::before,
+body[theme="dark"] .retrofit-sidebar-header-container.is-sticky::before {
+    background: linear-gradient(
+        to bottom, 
+        #1E1E1E 0%, 
+        #1E1E1E calc(100% - 32px), 
+        transparent 100%
+    );
+}
+
+body.dark-theme .retrofit-sidebar-header-container.is-sticky::after,
+body[theme="dark"] .retrofit-sidebar-header-container.is-sticky::after {
+    background-color: #171717;
+}
+
+.retrofit-sidebar-header-action {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 8px;
+    gap: 16px; /* standard gemini gap for headers/list items */
+    padding: 0 16px 0 8px; /* Reduced left padding by 8px to keep content perfectly still */
+    height: 48px;
     cursor: pointer;
-    color: var(--gm3-sys-color-on-surface, #1f1f1f);
-    transition: background-color 0.2s ease;
+    color: #0000008C;
     user-select: none;
+    /* button resets */
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
 }
 
-.retrofit-bulk-header-action:hover {
-    background-color: var(--gm3-sys-color-surface-variant, #e1e3e1);
+body.dark-theme .retrofit-sidebar-header-action,
+body[theme="dark"] .retrofit-sidebar-header-action {
+    color: #FFFFFF8C;
 }
 
-.retrofit-bulk-header-icon {
-    display: none;
-    font-size: 20px;
+.retrofit-sidebar-header-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gm3-sys-color-on-surface-variant, #444746);
 }
 
-.retrofit-bulk-header-action:hover .retrofit-bulk-header-icon {
-    display: block;
+.retrofit-sidebar-header-icon-wrapper.checked {
+    color: #0B57D0;
 }
 
-.retrofit-bulk-header-text {
-    font-size: 14px;
-    font-weight: 500;
+body.dark-theme .retrofit-sidebar-header-icon-wrapper.checked,
+body[theme="dark"] .retrofit-sidebar-header-icon-wrapper.checked {
+    color: #A8C7FA;
+}
+
+.retrofit-sidebar-header-text {
+    font-size: 16px;
+    font-weight: var(--retrofit-font-weight-medium);
 }
 
 /* --- Bulk Toolbar --- */
@@ -34,10 +117,8 @@
     display: flex;
     align-items: center;
     justify-content: space-evenly;
-    padding: 8px;
-    margin: 8px 16px;
-    background-color: var(--gm3-sys-color-surface-container, #f3f4f6);
-    border-radius: 12px;
+    padding: 0 16px 12px 16px;
+    background: transparent;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -51,12 +132,17 @@
     justify-content: center;
     background: transparent;
     border: none;
-    color: var(--gm3-sys-color-on-surface-variant, #444746);
+    color: #1E1E1E;
     font-size: 24px;
     padding: 8px;
     border-radius: 50%;
     cursor: not-allowed;
     opacity: 0.5;
+}
+
+body.dark-theme .retrofit-bulk-toolbar-btn,
+body[theme="dark"] .retrofit-bulk-toolbar-btn {
+    color: #FFFFFF8C;
 }
 
 /* --- Retrofit Leading Slot --- */
@@ -75,24 +161,18 @@
     width: 24px;
     height: 24px;
     color: var(--gm3-sys-color-on-surface-variant, #444746);
+    /* button resets */
+    background: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+}
+.retrofit-conversation-icon-wrapper.checked {
+    color: #0B57D0;
 }
 
-.retrofit-icon-default {
-    display: block;
-    font-size: 20px;
-}
-
-.retrofit-icon-hover,
-.retrofit-icon-selected {
-    display: none;
-    font-size: 20px;
-}
-
-/* We rely on Gemini's native list item hover state */
-gem-nav-list-item[data-test-id='conversation']:hover .retrofit-icon-default {
-    display: none;
-}
-
-gem-nav-list-item[data-test-id='conversation']:hover .retrofit-icon-hover {
-    display: block;
+body.dark-theme .retrofit-conversation-icon-wrapper.checked,
+body[theme="dark"] .retrofit-conversation-icon-wrapper.checked {
+    color: #A8C7FA;
 }

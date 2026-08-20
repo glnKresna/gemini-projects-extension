@@ -22,6 +22,8 @@ export function mountComposerApp(container: HTMLElement) {
     renderRoot.render(<App />)
 }
 
+let sidebarUpdateVersion = 0
+
 export function mountSidebarApp(container: HTMLElement) {
     console.log("[Mount] mountSidebarApp()");
     console.log("[Mount] mountSidebarApp called with container", container);
@@ -39,5 +41,6 @@ export function mountSidebarApp(container: HTMLElement) {
         renderRoot = newRoot
     }
 
-    renderRoot.render(<SidebarApp />)
+    sidebarUpdateVersion++
+    renderRoot.render(<SidebarApp version={sidebarUpdateVersion} />)
 }

@@ -1,4 +1,4 @@
-import { getSession } from "./session"
+import { getSession } from "@/shared/gemini/session"
 
 const DELETE_CONVERSATION_RPCID = "GzXR5e"
 
@@ -11,11 +11,11 @@ const DELETE_CONVERSATION_RPCID = "GzXR5e"
  *   f.req = [[["GzXR5e","[\"c_<id>\"]",null,"generic"]]]
  */
 export async function deleteConversation(conversationId: string): Promise<void> {
-    const session = getSession(DELETE_CONVERSATION_RPCID)
+    const session = getSession()
 
     if (!session) {
         throw new Error(
-            "No captured session yet. Delete one chat manually through Gemini's UI first so the interceptor can capture a live 'at' token."
+            "No active session found. Please wait for the page to finish loading before attempting bulk actions."
         )
     }
 
@@ -48,24 +48,50 @@ export async function deleteConversation(conversationId: string): Promise<void> 
     // Response body is just [] on success — nothing further to parse.
 }
 
+export interface BulkDeleteOptions {
+    concurrency?: number
+    delayMs?: number
+    onProgress?: (completed: number, total: number) => void
+    onSuccess?: (id: string) => void
+}
+
 /**
- * Deletes many conversations sequentially with a small delay between each
- * call, so a partial failure doesn't take down the whole batch.
+ * Deletes many conversations concurrently in small chunks to speed up processing
+ * while maintaining a delay between chunks to avoid rate limiting.
  */
 export async function bulkDeleteConversations(
     conversationIds: string[],
-    delayMs = 400
+    options: BulkDeleteOptions = {}
 ): Promise<{ id: string; ok: boolean; error?: string }[]> {
+    const concurrency = options.concurrency ?? 5
+    const delayMs = options.delayMs ?? 300
     const results: { id: string; ok: boolean; error?: string }[] = []
+    
+    let completedCount = 0
 
-    for (const id of conversationIds) {
-        try {
-            await deleteConversation(id)
-            results.push({ id, ok: true })
-        } catch (err) {
-            results.push({ id, ok: false, error: String(err) })
+    for (let i = 0; i < conversationIds.length; i += concurrency) {
+        const chunk = conversationIds.slice(i, i + concurrency)
+        
+        await Promise.all(
+            chunk.map(async (id) => {
+                try {
+                    await deleteConversation(id)
+                    results.push({ id, ok: true })
+                    options.onSuccess?.(id)
+                } catch (err) {
+                    results.push({ id, ok: false, error: String(err) })
+                } finally {
+                    completedCount++
+                }
+            })
+        )
+        
+        options.onProgress?.(completedCount, conversationIds.length)
+
+        // Wait before the next chunk if there are more chats left
+        if (i + concurrency < conversationIds.length) {
+            await new Promise((resolve) => setTimeout(resolve, delayMs))
         }
-        await new Promise((resolve) => setTimeout(resolve, delayMs))
     }
 
     return results
