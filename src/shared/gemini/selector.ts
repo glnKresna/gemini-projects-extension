@@ -1,6 +1,7 @@
 export const GEMINI_SELECTOR = {
     // Composer
     composerHost: "input-container",
+    composerContainer: "fieldset.input-area-container",
     composerWrapper: ".input-area-container",
     composer: ".text-input-field",
     composerEditor: "rich-textarea .ql-editor[contenteditable='true']",
@@ -24,4 +25,5 @@ export const GEMINI_SELECTOR = {
     recentHeaderButton: ".expandable-section-header",
     recentHeaderTitle: ".expandable-section-title",
     recentHeaderActions: ".expandable-section-header-actions",
+    recentSectionWrapper: "[data-test-id='chats-expandable-section']",
 } as const

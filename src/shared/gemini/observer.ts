@@ -20,35 +20,111 @@ export function observeGeminiComposer(onComposerNeedsMount: () => void) {
     return () => observer.disconnect()
 }
 
-console.log("[Retrofit] Installing sidebar observer");
+let activeContentContainer: HTMLElement | null = null;
+let contentObserver: MutationObserver | null = null;
+
+function attachContentObserver(container: HTMLElement, onSidebarNeedsMount: () => void) {
+    if (activeContentContainer === container) {
+        return;
+    }
+
+    if (contentObserver) {
+        contentObserver.disconnect();
+    }
+
+    activeContentContainer = container;
+
+    contentObserver = new MutationObserver((mutations) => {
+        let hasRelevantMutation = false;
+
+        for (const mutation of mutations) {
+            if (mutation.type === "childList") {
+                for (let i = 0; i < mutation.addedNodes.length; i++) {
+                    const node = mutation.addedNodes[i];
+                    if (node instanceof HTMLElement) {
+                        if (
+                            node.matches(GEMINI_SELECTOR.conversationItem) ||
+                            node.querySelector(GEMINI_SELECTOR.conversationItem)
+                        ) {
+                            hasRelevantMutation = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hasRelevantMutation) break;
+
+                for (let i = 0; i < mutation.removedNodes.length; i++) {
+                    const node = mutation.removedNodes[i];
+                    if (node instanceof HTMLElement) {
+                        if (
+                            node.matches(GEMINI_SELECTOR.conversationItem) ||
+                            node.querySelector(GEMINI_SELECTOR.conversationItem)
+                        ) {
+                            hasRelevantMutation = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hasRelevantMutation) break;
+            }
+        }
+
+        if (hasRelevantMutation) {
+            onSidebarNeedsMount();
+        }
+    });
+
+    contentObserver.observe(container, { childList: true, subtree: true });
+    
+    // Trigger initial reconciliation for this new container
+    const hasMount = document.getElementById("retrofit-sidebar-root");
+    if (!hasMount) {
+        onSidebarNeedsMount();
+    }
+}
 
 export function observeGeminiSidebar(onSidebarNeedsMount: () => void) {
     function checkSidebar() {
-        console.count("[Observer] checkSidebar()");
-        console.log({
-            sidebar: !!document.querySelector(GEMINI_SELECTOR.sidebar),
-            recent: !!document.querySelector(GEMINI_SELECTOR.recentHeader),
-        });
-        
-        // Use recentHeader as the readiness signal instead of sidebar
-        const recentHeader = document.querySelector(GEMINI_SELECTOR.recentHeader)
+        const recentHeader = document.querySelector(GEMINI_SELECTOR.recentHeader);
+        if (!recentHeader) {
+            if (activeContentContainer) {
+                contentObserver?.disconnect();
+                activeContentContainer = null;
+                contentObserver = null;
+            }
+            return;
+        }
 
-        if (!recentHeader) return
+        const contentId = recentHeader.getAttribute("aria-controls");
+        if (!contentId) return;
 
-        // We only want to mount if our root doesn't exist yet
-        const hasMount = document.getElementById("retrofit-sidebar-root")
-        if (!hasMount) {
-            console.log("[Observer] Calling onSidebarNeedsMount()");
-            onSidebarNeedsMount()
+        const container = document.getElementById(contentId);
+        if (container) {
+            attachContentObserver(container, onSidebarNeedsMount);
+        } else {
+            if (activeContentContainer) {
+                contentObserver?.disconnect();
+                activeContentContainer = null;
+                contentObserver = null;
+            }
         }
     }
 
     // Initial check
     checkSidebar()
 
-    // Observe body for SPA navigation, lazy re-renders, and notebook switching
+    // Observe body for SPA navigation
     const observer = new MutationObserver(() => checkSidebar())
     observer.observe(document.body, { childList: true, subtree: true })
 
-    return () => observer.disconnect()
+    return () => {
+        observer.disconnect();
+        if (contentObserver) {
+            contentObserver.disconnect();
+            activeContentContainer = null;
+            contentObserver = null;
+        }
+    }
 }

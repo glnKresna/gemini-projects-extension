@@ -35,3 +35,16 @@ export function getMainContentArea() {
 export function getSidebar() {
     return document.querySelector<HTMLElement>(GEMINI_SELECTOR.sidebar)
 }
+
+export function getRecentHeaderActionSlot() {
+    const recentButton = document.querySelector(GEMINI_SELECTOR.recentHeader)
+    const headerRow = recentButton?.closest(".expandable-section-header-row")
+    return headerRow?.querySelector<HTMLElement>(GEMINI_SELECTOR.recentHeaderActions) || null
+}
+
+export function getConversationSlot(rowElement: HTMLElement) {
+    const anchor = rowElement.querySelector<HTMLElement>(GEMINI_SELECTOR.conversationLink)
+    if (!anchor) return null
+
+    return anchor.querySelector<HTMLElement>(".retrofit-conversation-slot")
+}

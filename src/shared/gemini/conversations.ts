@@ -100,47 +100,71 @@ function getScrollableSidebarContainer(): HTMLElement | null {
     return null
 }
 
+import { getSession } from "@/shared/gemini/session"
+
 /**
- * Scrolls the sidebar in steps, waiting for Gemini to lazy-load more chats
- * after each step, until the conversation count stops growing.
+ * Fetches the user's entire conversation history directly from the backend using
+ * the intercepted batchexecute session for `MaZiqc`.
  *
- * NOTE: currently instrumented with console.debug logging to diagnose
- * premature stopping -- remove once confirmed working.
+ * Scrapes the IDs silently and quickly without scrolling the DOM.
  */
 export async function collectAllConversationIds(options?: {
-    scrollStepPx?: number
-    waitMs?: number
-    maxAttempts?: number
-    stableRoundsRequired?: number
+    batchSize?: number
 }): Promise<string[]> {
-    const scrollStepPx = options?.scrollStepPx ?? 800
-    const waitMs = options?.waitMs ?? 1000
-    const maxAttempts = options?.maxAttempts ?? 100
-    const stableRoundsRequired = options?.stableRoundsRequired ?? 4
-
-    const container = getScrollableSidebarContainer()
-    if (!container) {
-        console.debug("[retrofit] no scrollable container found, returning current DOM snapshot")
+    const batchSize = options?.batchSize ?? 250
+    const RPC_ID = "MaZiqc"
+    const session = getSession(RPC_ID)
+    
+    if (!session || !session.at || !session.fsid) {
+        console.warn("[retrofit] No network session captured for", RPC_ID, "falling back to visible DOM IDs")
         return getAllConversationIds()
     }
 
-    let previousCount = getAllConversationIds().length
-    let stableRounds = 0
+    const allIds: string[] = []
+    let nextPageToken: string | null = null
 
-    for (let attempt = 0; attempt < maxAttempts && stableRounds < stableRoundsRequired; attempt++) {
-        container.scrollTop += scrollStepPx
-        await new Promise((resolve) => setTimeout(resolve, waitMs))
+    try {
+        while (true) {
+            // Construct payload: [batchSize, token, [0, null, 1]]
+            const tokenStr = nextPageToken ? `"${nextPageToken}"` : "null"
+            const innerReq = `[${batchSize},${tokenStr},[0,null,1]]`
+            const freqArray = [[[RPC_ID, innerReq, null, "generic"]]]
 
-        const currentCount = getAllConversationIds().length
+            const body = new URLSearchParams()
+            body.append("f.req", JSON.stringify(freqArray))
+            body.append("at", session.at)
 
-        if (currentCount === previousCount) {
-            stableRounds++
-        } else {
-            stableRounds = 0
+            const response = await fetch(`${session.url}?rpcids=${RPC_ID}&f.sid=${session.fsid}&bl=${session.bl || ""}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" },
+                body: body.toString()
+            })
+
+            if (!response.ok) {
+                console.error("[retrofit] Failed to fetch conversations:", response.status)
+                break
+            }
+
+            const text = await response.text()
+
+            // Extract all c_ IDs
+            const idMatches = [...text.matchAll(/\\"(c_[0-9a-f]+)\\"/g)]
+            idMatches.forEach(m => allIds.push(m[1]))
+
+            // Look for the next page token.
+            // When there are more pages, the JSON starts with: ["TOKEN_HERE", null, [["c_...
+            // It will be stringified inside the response string.
+            // Example: "[\"tCvQFAULwkozRwYz...\",null,[[\"c_"
+            const tokenMatch = text.match(/"\[\\"([A-Za-z0-9+/=_-]+)\\",null,\[\[\\"c_/)
+            if (!tokenMatch || !tokenMatch[1]) {
+                break
+            }
+            nextPageToken = tokenMatch[1]
         }
-
-        previousCount = currentCount
+    } catch (err) {
+        console.error("[retrofit] Error during API bulk fetch:", err)
     }
 
-    return getAllConversationIds()
+    // Deduplicate just in case
+    return Array.from(new Set(allIds))
 }

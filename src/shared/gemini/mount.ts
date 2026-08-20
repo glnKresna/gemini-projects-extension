@@ -1,5 +1,6 @@
 import { getActiveComposerWrapper } from "./elements"
 import { GEMINI_SELECTOR } from "./selector"
+import { getConversationList } from "./conversations"
 
 export function ensureComposerMount(): HTMLElement | null {
     const wrapper = getActiveComposerWrapper()
@@ -19,42 +20,58 @@ export function ensureComposerMount(): HTMLElement | null {
 
 export function ensureSidebarMount(): HTMLElement | null {
     console.log("[Mount] ensureSidebarMount()");
-    
-    console.log(
-        "[Mount] document.querySelector(recentHeader) result:",
-        document.querySelector(GEMINI_SELECTOR.recentHeader)
-    );
     const existing = document.getElementById("retrofit-sidebar-root")
+
     if (existing) {
-        console.log("[Mount] Existing retrofit-sidebar-root reused", existing);
+        console.log("[Mount] Existing retrofit-sidebar-root reused", existing)
         return existing
     }
 
-    const recentHeader = document.querySelector(GEMINI_SELECTOR.recentHeader)
-    if (!recentHeader || !recentHeader.parentElement) {
-        console.log("[Mount] Recent header not found");
+    const recentSectionWrapper = document.querySelector(
+        GEMINI_SELECTOR.recentSectionWrapper
+    )
+
+    if (!recentSectionWrapper) {
+        console.log("[Mount] Recent section wrapper not found")
         return null
     }
 
-    console.log("[Mount] Recent header found", recentHeader);
+    console.log(
+        "[Mount] Recent section wrapper found",
+        recentSectionWrapper
+    )
 
     const mountRoot = document.createElement("div")
     mountRoot.id = "retrofit-sidebar-root"
     mountRoot.className = "retrofit-sidebar-root"
 
-    const headerRow = recentHeader.closest(".expandable-section-header-row")
+    recentSectionWrapper.prepend(mountRoot)
 
-    if (!headerRow) {
-        console.warn("[Mount] Header row not found")
-        return null
-    }
-
-    headerRow.insertAdjacentElement("afterend", mountRoot)
-
-    console.log("[Mount] Node created and inserted", mountRoot);
-    console.log("[Sidebar] mount requested");
-    console.log("[Sidebar] existing root:", !!existing);
-    console.log("[Sidebar] root inserted");
+    console.log(
+        "[Mount] Retrofit sidebar root prepended",
+        mountRoot
+    )
 
     return mountRoot
 }
+
+export function ensureConversationSlots() {
+    const conversations = getConversationList();
+
+    conversations.forEach((conv) => {
+        const anchor = conv.element.querySelector(GEMINI_SELECTOR.conversationLink);
+        if (!anchor) return;
+
+        const content = anchor.querySelector(".mdc-list-item__content");
+        if (!content) return;
+
+        let slot = anchor.querySelector(".retrofit-conversation-slot");
+
+        if (!slot) {
+            slot = document.createElement("div");
+            slot.className = "retrofit-conversation-slot";
+            anchor.insertBefore(slot, content);
+        }
+    });
+}
+
