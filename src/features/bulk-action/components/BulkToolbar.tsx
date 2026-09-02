@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Modal } from "@/shared/ui/modal/Modal"
 import { Snackbar } from "@/shared/ui/snackbar/Snackbar"
 import { bulkDeleteConversations } from "../deleteConversations"
+import { bulkPinConversations } from "../pinConversations"
 import { getConversationList } from "@/shared/gemini/conversations"
 import "../styles/Sidebar.css"
 
@@ -13,9 +14,11 @@ interface BulkToolbarProps {
 }
 
 export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbarProps) {
-    const [isDeleting, setIsDeleting] = useState(false)
+    const [isProcessing, setIsProcessing] = useState(false)
     const [showConfirmModal, setShowConfirmModal] = useState(false)
     const [snackbarMessage, setSnackbarMessage] = useState("")
+
+    const size = selectedIds?.size || 0
 
     const handleDeleteClick = () => {
         if (!selectedIds || selectedIds.size === 0) return
@@ -25,7 +28,7 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
     const handleConfirmDelete = async () => {
         if (!selectedIds || selectedIds.size === 0) return
 
-        setIsDeleting(true)
+        setIsProcessing(true)
         setShowConfirmModal(false)
         setSnackbarMessage(`0/${selectedIds.size} deleted`)
 
@@ -38,7 +41,6 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
                     setSnackbarMessage(`${completed}/${total} deleted`)
                 },
                 onSuccess: (id) => {
-                    // Instantly rip the chat from the DOM the millisecond it deletes
                     const conv = domConversations.find(c => c.id === id)
                     if (conv && conv.element) {
                         conv.element.remove()
@@ -48,12 +50,38 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
             
             setSnackbarMessage("Chats deleted")
         } finally {
-            setIsDeleting(false)
+            setIsProcessing(false)
             if (onClear) onClear()
         }
     }
 
-    const size = selectedIds?.size || 0
+    const handlePinToggle = async (isPinned: boolean) => {
+        if (!selectedIds || selectedIds.size === 0 || isProcessing) return
+
+        setIsProcessing(true)
+        const allConversations = getConversationList()
+        const entriesToPin = allConversations.filter(c => selectedIds.has(c.id))
+
+        const actionText = isPinned ? "pinned" : "unpinned"
+        setSnackbarMessage(`0/${entriesToPin.length} ${actionText}`)
+
+        try {
+            await bulkPinConversations(
+                entriesToPin,
+                isPinned,
+                (completed, total) => {
+                    setSnackbarMessage(`${completed}/${total} ${actionText}`)
+                }
+            )
+            setSnackbarMessage(`Chats ${actionText}. Refreshing...`)
+            setTimeout(() => {
+                window.location.reload()
+            }, 1000)
+        } finally {
+            setIsProcessing(false)
+            if (onClear) onClear()
+        }
+    }
 
     return (
         <>
@@ -62,16 +90,20 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
                     className="retrofit-bulk-toolbar-btn" 
                     title="Delete"
                     onClick={handleDeleteClick}
-                    disabled={size === 0 || isDeleting}
-                    style={{ opacity: size > 0 && !isDeleting ? 1 : 0.5, cursor: size > 0 && !isDeleting ? "pointer" : "not-allowed" }}
+                    disabled={size === 0 || isProcessing}
                 >
-                    {isDeleting ? (
+                    {isProcessing ? (
                         <Icon icon="line-md:loading-twotone-loop" />
                     ) : (
                         <Icon icon="material-symbols:delete-outline" />
                     )}
                 </button>
-                <button className="retrofit-bulk-toolbar-btn" disabled title="Pin">
+                <button 
+                    className="retrofit-bulk-toolbar-btn" 
+                    title="Pin selected"
+                    onClick={() => handlePinToggle(true)}
+                    disabled={size === 0 || isProcessing}
+                >
                     <Icon icon="material-symbols:keep-outline" />
                 </button>
                 <button className="retrofit-bulk-toolbar-btn" disabled title="Move to Notebook">
@@ -103,7 +135,7 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
             <Snackbar 
                 open={!!snackbarMessage} 
                 message={snackbarMessage} 
-                duration={isDeleting ? 100000 : 3000} 
+                duration={isProcessing ? 100000 : 3000} 
                 onClose={() => setSnackbarMessage("")} 
             />
         </>

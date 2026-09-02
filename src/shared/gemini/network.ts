@@ -80,7 +80,7 @@ export function installBatchExecuteInterceptor() {
         const urlStr = url instanceof URL ? url.href : String(url)
         xhrUrls.set(this, urlStr)
 
-        return originalOpen.call(this, method, url, ...rest)
+        return (originalOpen as any).apply(this, [method, url, ...rest])
     }
 
     OriginalXHR.prototype.send = function (this: XMLHttpRequest, body?: Document | XMLHttpRequestBodyInit | null) {

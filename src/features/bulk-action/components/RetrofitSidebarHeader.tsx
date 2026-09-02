@@ -22,11 +22,9 @@ export function RetrofitSidebarHeader({
     onSelectAll,
     isCollectingAll,
     clear,
-    enterSelectionMode,
     selectedIds,
 }: RetrofitSidebarHeaderProps) {
-    const { isSticky, sentinelRef } = useStickyScroll(164)
-    const totalCount = conversations.length
+    const { isSticky, sentinelRef } = useStickyScroll(128)
     // If we've fetched from the network, selectedCount might be larger than conversations.length.
     // If selectedCount is exactly conversations.length (and > 0), they've selected all visible DOM items.
     // If selectedCount > conversations.length, they've selected items from the network.

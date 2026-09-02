@@ -1,4 +1,5 @@
 import { GEMINI_SELECTOR } from "./selector"
+import { getSession } from "@/shared/gemini/session"
 
 export interface ConversationListEntry {
     id: string
@@ -78,29 +79,6 @@ export function getAllConversationIds(): string[] {
     return getConversationList().map((entry) => entry.id)
 }
 
-function getScrollableSidebarContainer(): HTMLElement | null {
-    // The sidebar itself may not be the scrolling element -- Angular Material
-    // often wraps the actual list in an inner scroll container (possibly a
-    // CDK virtual-scroll viewport). Walk up from a known conversation item
-    // to find whichever ancestor actually scrolls.
-    const anyItem = document.querySelector<HTMLElement>(GEMINI_SELECTOR.conversationItem)
-    if (!anyItem) return null
-
-    let node: HTMLElement | null = anyItem
-    while (node) {
-        const style = window.getComputedStyle(node)
-        const canScroll =
-            (style.overflowY === "auto" || style.overflowY === "scroll") &&
-            node.scrollHeight > node.clientHeight
-
-        if (canScroll) return node
-        node = node.parentElement
-    }
-
-    return null
-}
-
-import { getSession } from "@/shared/gemini/session"
 
 /**
  * Fetches the user's entire conversation history directly from the backend using
@@ -113,7 +91,7 @@ export async function collectAllConversationIds(options?: {
 }): Promise<string[]> {
     const batchSize = options?.batchSize ?? 250
     const RPC_ID = "MaZiqc"
-    const session = getSession(RPC_ID)
+    const session = getSession()
     
     if (!session || !session.at || !session.fsid) {
         console.warn("[retrofit] No network session captured for", RPC_ID, "falling back to visible DOM IDs")

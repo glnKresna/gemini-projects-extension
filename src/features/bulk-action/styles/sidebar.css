@@ -11,7 +11,7 @@
 
 .retrofit-sidebar-header-container.is-sticky {
     position: fixed;
-    top: 164px;
+    top: 128px;
     z-index: 100;
     background-color: transparent !important;
 }
@@ -20,10 +20,10 @@
 .retrofit-sidebar-header-container.is-sticky::before {
     content: "";
     position: absolute;
-    top: -8px; /* Cover the top margin gap */
+    top: -24px; /* Shoots upwards to slip safely behind the Search block */
     left: -8px; /* Cover the left margin gap */
     width: 276px; /* Full width of the sidebar */
-    height: calc(100% + 40px); /* 100% + 8px top + 32px bottom fade */
+    height: calc(100% + 56px); /* 100% + 24px top + 32px bottom fade */
     background: linear-gradient(
         to bottom, 
         #FFFFFF 0%, 
@@ -138,6 +138,11 @@ body[theme="dark"] .retrofit-sidebar-header-icon-wrapper.checked {
     border-radius: 50%;
     cursor: not-allowed;
     opacity: 0.5;
+}
+
+.retrofit-bulk-toolbar-btn:not([disabled]) {
+    cursor: pointer;
+    opacity: 1;
 }
 
 body.dark-theme .retrofit-bulk-toolbar-btn,
