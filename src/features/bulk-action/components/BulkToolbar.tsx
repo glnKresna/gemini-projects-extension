@@ -4,6 +4,9 @@ import { Modal } from "@/shared/ui/modal/Modal"
 import { Snackbar } from "@/shared/ui/snackbar/Snackbar"
 import { bulkDeleteConversations } from "../deleteConversations"
 import { bulkPinConversations } from "../pinConversations"
+import { bulkMoveConversationsToNotebook } from "../moveConversationsToNotebook"
+import { NotebookPickerModal } from "./NotebookPickerModal"
+import type { GeminiNotebookItem } from "@/shared/gemini/notebooks"
 import { getConversationList } from "@/shared/gemini/conversations"
 import "../styles/Sidebar.css"
 
@@ -16,6 +19,7 @@ interface BulkToolbarProps {
 export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbarProps) {
     const [isProcessing, setIsProcessing] = useState(false)
     const [showConfirmModal, setShowConfirmModal] = useState(false)
+    const [showNotebookModal, setShowNotebookModal] = useState(false)
     const [snackbarMessage, setSnackbarMessage] = useState("")
 
     const size = selectedIds?.size || 0
@@ -83,6 +87,39 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
         }
     }
 
+    const handleMoveToNotebook = async (notebook: GeminiNotebookItem) => {
+        if (!selectedIds || selectedIds.size === 0 || isProcessing) return
+
+        setShowNotebookModal(false)
+        setIsProcessing(true)
+
+        const allConversations = getConversationList()
+        const entriesToMove = allConversations.filter(c => selectedIds.has(c.id))
+
+        setSnackbarMessage(`0/${entriesToMove.length} moved to "${notebook.title}"`)
+
+        try {
+            await bulkMoveConversationsToNotebook(
+                entriesToMove,
+                notebook.id,
+                {
+                    onProgress: (completed, total) => {
+                        setSnackbarMessage(`${completed}/${total} moved to "${notebook.title}"`)
+                    }
+                }
+            )
+            setSnackbarMessage(`Chats moved to "${notebook.title}". Refreshing...`)
+            setTimeout(() => {
+                window.location.reload()
+            }, 1000)
+        } catch (error) {
+            setSnackbarMessage(`Failed to move chats: ${error instanceof Error ? error.message : "Unknown error"}`)
+        } finally {
+            setIsProcessing(false)
+            if (onClear) onClear()
+        }
+    }
+
     return (
         <>
             <div className={`retrofit-bulk-toolbar ${hidden ? "hidden" : ""}`}>
@@ -106,7 +143,12 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
                 >
                     <Icon icon="material-symbols:keep-outline" />
                 </button>
-                <button className="retrofit-bulk-toolbar-btn" disabled title="Move to Notebook">
+                <button 
+                    className="retrofit-bulk-toolbar-btn" 
+                    title="Move to Notebook"
+                    onClick={() => setShowNotebookModal(true)}
+                    disabled={size === 0 || isProcessing}
+                >
                     <Icon icon="material-symbols:folder-outline" />
                 </button>
             </div>
@@ -131,6 +173,12 @@ export function BulkToolbar({ hidden = true, selectedIds, onClear }: BulkToolbar
                     </div>
                 </div>
             </Modal>
+
+            <NotebookPickerModal
+                open={showNotebookModal}
+                onClose={() => setShowNotebookModal(false)}
+                onSelectNotebook={handleMoveToNotebook}
+            />
 
             <Snackbar 
                 open={!!snackbarMessage} 

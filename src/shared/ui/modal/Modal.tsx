@@ -7,12 +7,13 @@ import "./Modal.css"
 interface ModalProps {
     open: boolean
     title: string
+    subtitle?: string
     onClose: () => void
     children: React.ReactNode
     className?: string
 }
 
-export function Modal({open, title, onClose, children, className}: ModalProps) {
+export function Modal({open, title, subtitle, onClose, children, className}: ModalProps) {
     const [render, setRender] = useState(open)
     const [isClosing, setIsClosing] = useState(false)
     const [prevOpen, setPrevOpen] = useState(open)
@@ -58,9 +59,16 @@ export function Modal({open, title, onClose, children, className}: ModalProps) {
         >
             <div className={`retrofit-modal ${className || ""}`.trim()} onClick={(event) => event.stopPropagation()}>
                 <header className="retrofit-modal-header">
-                    <h2 className="retrofit-modal-title">
-                        {title}
-                    </h2>
+                    <div className="retrofit-modal-titles">
+                        <h2 className="retrofit-modal-title">
+                            {title}
+                        </h2>
+                        {subtitle && (
+                            <p className="retrofit-modal-subtitle">
+                                {subtitle}
+                            </p>
+                        )}
+                    </div>
 
                     <button className="retrofit-modal-close" onClick={onClose} aria-label="Close">
                         ✕

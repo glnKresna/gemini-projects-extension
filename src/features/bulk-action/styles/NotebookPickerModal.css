@@ -1,0 +1,106 @@
+.retrofit-notebook-picker-modal .retrofit-modal {
+    width: min(440px, 90vw) !important;
+    border-radius: 20px;
+    padding: 16px 20px;
+}
+
+.retrofit-notebook-picker-container {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+}
+
+.retrofit-notebook-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 320px;
+    overflow-y: auto;
+    border: none;
+}
+
+.retrofit-notebook-picker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--gm3-sys-color-on-surface, #1f1f1f);
+    transition: background-color 0.15s ease;
+}
+
+.retrofit-notebook-picker-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.dark-theme .retrofit-notebook-picker-item,
+body[theme="dark"] .retrofit-notebook-picker-item {
+    color: #e3e2e6;
+}
+
+body.dark-theme .retrofit-notebook-picker-item:hover,
+body[theme="dark"] .retrofit-notebook-picker-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.retrofit-notebook-picker-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+/* Skeleton Loading Styling */
+.retrofit-notebook-picker-skeleton-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.retrofit-notebook-picker-skeleton {
+    height: 40px;
+    width: 100%;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.06) 25%,
+        rgba(0, 0, 0, 0.12) 37%,
+        rgba(0, 0, 0, 0.06) 63%
+    );
+    background-size: 400% 100%;
+    animation: retrofit-skeleton-shimmer 1.4s ease infinite;
+}
+
+body.dark-theme .retrofit-notebook-picker-skeleton,
+body[theme="dark"] .retrofit-notebook-picker-skeleton {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.12) 37%,
+        rgba(255, 255, 255, 0.05) 63%
+    );
+    background-size: 400% 100%;
+}
+
+@keyframes retrofit-skeleton-shimmer {
+    0% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.retrofit-notebook-picker-empty {
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--gm3-sys-color-on-surface-variant, #747775);
+}

@@ -67,6 +67,13 @@ body[theme="dark"] .retrofit-modal-header {
     border-bottom-color: rgba(255,255,255,.08);
 }
 
+.retrofit-modal-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
 .retrofit-modal-title {
     margin: 0;
 
@@ -74,6 +81,20 @@ body[theme="dark"] .retrofit-modal-header {
     font-weight: var(--retrofit-font-weight-medium);
 
     line-height: 28px;
+}
+
+.retrofit-modal-subtitle {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #5f6368;
+}
+
+body.dark-theme .retrofit-modal-subtitle,
+body[theme="dark"] .retrofit-modal-subtitle {
+    color: #c4c7c5;
 }
 
 .retrofit-modal-close {
